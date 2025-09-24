@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Undangan Digital</title>
+    <link href="https://fonts.googleapis.com/css2?family=Luxurious+Script&display=swap" rel="stylesheet" />
+    <style>
+      body,
+      html {
+        margin: 0;
+        padding: 0;
+        height: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: #ffffff;
+        font-family: 'Poppins', sans-serif;
+        overflow: hidden; /* cegah scroll manual layar */
+      }
+
+      .ukuranhp {
+        flex: 1;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        position: relative;
+        background: url('wallpaper template.jpg') no-repeat center center;
+        background-size: cover;
+        display: flex;
+        width: 430px;
+        height: 932px;
+        flex-direction: column;
+        overflow: hidden;
+      }
+
+      .ukuranhp::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(255, 255, 255, 0.8); /* putih transparan */
+        z-index: 0;
+      }
+
+      /* Cover */
+      .pembuka {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        height: 100%;
+        opacity: 1;
+        transition: opacity 0.8s ease;
+      }
+      .pembuka.fade-out {
+        opacity: 0;
+      }
+
+      .btn-buka {
+        background: #538fff;
+        color: #fff;
+        border: none;
+        padding: 10px 20px;
+        font-size: 16px;
+        border-radius: 20px;
+        cursor: pointer;
+        text-decoration: none;
+        transition: 0.3s;
+      }
+      .btn-buka:hover {
+        background: #2c6ce0;
+      }
+
+      .pembuka h3 {
+        font-size: 14px;
+        margin: 30px 0;
+      }
+      .inisial {
+        font-family: 'Luxurious Script', cursive;
+        font-size: 48px;
+        margin: 10px 0;
+      }
+      .nama {
+        font-family: 'Luxurious Script', cursive;
+        font-size: 43px;
+        margin: 5px 0 20px;
+      }
+      .yth {
+        font-size: 14px;
+        margin: 6px 0;
+      }
+      .tamu {
+        font-weight: bold;
+        margin-bottom: 20px;
+      }
+
+      /* Bunga */
+      .bunga {
+        position: absolute;
+        width: 250px;
+        height: auto;
+        object-fit: contain;
+        pointer-events: none;
+      }
+      .bunga.atas-kiri {
+        top: 0;
+        left: 0;
+      }
+      .bunga.atas-kanan {
+        top: 0;
+        right: 0;
+      }
+      .bunga.bawah-kiri {
+        bottom: 0;
+        left: 0;
+      }
+      .bunga.bawah-kanan {
+        bottom: 0;
+        right: 0;
+      }
+
+      /* Semua halaman konten */
+      .content-section {
+        position: relative;
+        z-index: 1;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        width: 100%;
+        height: 100%;
+        display: none;
+        opacity: 0;
+        transition: opacity 1s ease;
+        overflow-y: auto;
+        padding: 20px;
+        box-sizing: border-box;
+      }
+      .content-section.show {
+        display: flex;
+        opacity: 1;
+      }
+
+      /* Quotes */
+      .quote-container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        max-width: 90%;
+      }
+      .quote-foto {
+        width: 200px;
+        height: 250px;
+        object-fit: cover;
+        border-radius: 60px 60px 8px 8px;
+        margin-bottom: 20px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+      }
+
+      /* Mempelai */
+      .mempelai-container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 40px;
+        width: 100%;
+      }
+      .foto-mempelai {
+        width: 140px;
+        height: 140px;
+        object-fit: cover;
+        border-radius: 50%;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        margin-bottom: 15px;
+      }
+      .nama-mempelai {
+        font-family: 'Luxurious Script', cursive;
+        font-size: 43px;
+        margin: 5px 0;
+      }
+      .org-tua {
+        font-size: 14px;
+        color: #444;
+        margin-bottom: 15px;
+      }
+
+      /* Judul khusus di acara */
+      .judul-akad,
+      .judul-resepsi {
+        font-family: 'Luxurious Script', cursive;
+        font-size: 43px;
+        font-weight: normal;
+        margin: 15px 0 5px;
+        color: #333;
+      }
+      .judul-alamat {
+        font-size: 20px;
+        font-weight: bold;
+        margin: 15px 0 5px;
+        color: #444;
+      }
+
+      .countdown {
+        display: flex;
+        gap: 15px;
+        margin: 20px 0;
+        justify-content: center;
+      }
+      .countdown div {
+        background: #538fff;
+        color: #fff;
+        padding: 5px;
+        border-radius: 10px;
+        width: 60px;
+        font-weight: bold;
+      }
+      .countdown span {
+        font-size: 18px;
+        margin-bottom: 5px;
+      }
+
+      /* Galeri */
+      .galeri-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+        width: 100%;
+        max-width: 380px;
+      }
+
+      .galeri-grid img {
+        width: 100%;
+        aspect-ratio: 3/4; /* supaya kotak */
+        object-fit: cover;
+        border-radius: 10px;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+        transition: transform 0.3s ease;
+      }
+
+      .galeri-grid img:hover {
+        transform: scale(1.05);
+      }
+
+      /* ================= HALAMAN GIFT ================= */
+      .gift h3 {
+        font-size: 20px;
+        margin-bottom: 15px;
+        font-weight: bold;
+      }
+
+      .gift p {
+        font-size: 16px;
+        margin: 0 20px 20px;
+        line-height: 1.5;
+      }
+
+      .gift-buttons {
+        display: flex;
+        gap: 15px;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+
+      .gift .btn-buka {
+        width: 140px;
+        text-align: center;
+        padding: 10px;
+        background: #538fff;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-block;
+      }
+
+      .gift .btn-buka:hover {
+        background: #4c7ace;
+      }
+
+      /* Detail Cashless - Logo Horizontal */
+      #cashlessDetail {
+        display: none;
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+        width: 100%;
+        max-width: 400px;
+      }
+
+      /* Container untuk setiap bank - logo dan info bersebelahan */
+      .bank-info {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        width: 100%;
+        padding: 15px;
+        border: 2px solid #e0e0e0;
+        border-radius: 10px;
+        background: #f9f9f9;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      }
+
+      .bank-info img {
+        height: 50px;
+        width: auto;
+        flex-shrink: 0;
+        border-radius: 5px;
+        display: block;        /* Ensure it's a block element */
+        margin: 0 auto; 
+      }
+
+      .bank-details {
+        flex: 1;
+        text-align: left;
+      }
+
+      .bank-details p {
+        margin: 3px 0;
+        font-size: 14px;
+      }
+
+      .bank-details .bank-name {
+        font-weight: bold;
+        font-size: 16px;
+        color: #333;
+        margin-bottom: 5px;
+      }
+
+      .bank-details .account-number {
+        font-family: monospace;
+        font-weight: bold;
+        font-size: 16px;
+        color: #2196F3;
+        margin-bottom: 8px;
+      }
+
+      .bank-details .account-name {
+        color: #666;
+        font-size: 12px;
+        margin-top: 5px;
+      }
+
+      .btn-salin {
+        padding: 5px 12px;
+        background: #2196F3;
+        color: white;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 12px;
+      }
+
+      .btn-salin:hover {
+        background: #1976D2;
+      }
+      
+      /* Halaman Thank You */
+      .thank-name {
+        font-family: 'Luxurious Script', cursive;
+        font-size: 43px;
+        font-weight: 400; /* lebih tipis */
+        color: #333;
+        text-shadow: 0 0 1px rgba(0,0,0,0.1); /* halus biar nggak kaku */
+      }
+
+      /* Navbar */
+      .satumomen_menu {
+        position: fixed;
+        bottom: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: rgba(255, 255, 255, 0.9);
+        backdrop-filter: blur(12px);
+        border-radius: 16px;
+        padding: 8px 10px;
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+        z-index: 999;
+        width: 90%;
+        max-width: 400px; /* biar pas di hp */
+        overflow-x: auto; /* bisa geser horizontal */
+        scrollbar-width: none; /* hilangkan scrollbar di Firefox */
+        display: none; /* Awalnya disembunyikan */
+      }
+      .satumomen_menu::-webkit-scrollbar {
+        display: none;
+      } /* hilangkan scrollbar di Chrome */
+
+      .satumomen_menu_list {
+        display: flex;
+        gap: 18px;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        min-width: max-content; /* biar flex bisa digeser */
+      }
+
+      .satumomen_menu_item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        color: #777;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        font-size: 12px;
+        text-decoration: none;
+        min-width: 60px; /* kasih lebar minimum biar rapi */
+      }
+
+      .satumomen_menu_item img {
+        width: 26px;
+        height: 26px;
+        margin-bottom: 5px;
+        filter: grayscale(100%) opacity(0.7);
+        transition: transform 0.3s ease, filter 0.3s ease;
+      }
+
+      .satumomen_menu_item:hover img {
+        transform: scale(1.2);
+        filter: none;
+      }
+
+      .satumomen_menu_item.active {
+        color: #0077ff;
+        font-weight: 600;
+      }
+      .satumomen_menu_item.active img {
+        filter: none;
+      }
+/* Animasi mengepak seperti sayap */
+@keyframes wingFlap {
+  0%, 100% {
+    transform: rotate(0deg) scaleX(1);
+  }
+  50% {
+    transform: rotate(3deg) scaleX(1.05);
+  }
+}
+
+/* Terapkan ke semua bunga */
+.bunga {
+  animation: wingFlap 4s ease-in-out infinite;
+  transform-origin: center center; /* titik putar tengah */
+}
+
+/* Variasi kecepatan biar natural */
+.bunga.atas-kiri {
+  animation-duration: 2.5s;
+}
+.bunga.atas-kanan {
+  animation-duration: 3s;
+  animation-direction: reverse;
+}
+.bunga.bawah-kiri {
+  animation-duration: 3s;
+}
+.bunga.bawah-kanan {
+  animation-duration: 2.5s;
+  animation-direction: reverse;
+}
+
+    </style>
+  </head>
+  <body>
+    <div class="ukuranhp">
+      <!-- Cover -->
+      <section class="pembuka">
+        <h3>The Wedding Of</h3>
+        <div class="inisial">FA</div>
+        <div class="nama">Fauzan & Amah</div>
+        <p class="yth">Kepda Yth. <br />Bapak/Ibu/Saudara/i</p>
+        <p class="tamu">Tamu Undangan</p>
+        <button class="btn-buka" onclick="bukaUndangan()">Buka Undangan</button>
+      </section>
+
+      <!-- Bunga -->
+      <img src="KiriAtas.webp" class="bunga atas-kiri" />
+      <img src="AtasKanan.webp" class="bunga atas-kanan" />
+      <img src="KiriBawah.webp" class="bunga bawah-kiri" />
+      <img src="BawahKanan.webp" class="bunga bawah-kanan" />
+
+      <!-- Opening -->
+      <section class="content-section" id="opening">
+        <h3>The Wedding Of</h3>
+        <div class="inisial">FA</div>
+        <div class="nama">Fauzan & Amah</div>
+        <p class="yth">Kepda Yth. <br />Bapak/Ibu/Saudara/i</p>
+        <p class="tamu">Tamu Undangan</p>
+      </section>
+
+      <!--Quote-->
+      <section class="content-section" id="quotes">
+        <div class="quote-container">
+          <img src="c1.jpg" alt="" class="quote-foto" />
+          <p>Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang.</p>
+          <strong>Q.S Ar-Rum Ayat 21</strong>
+        </div>
+      </section>
+
+      <!-- Mempelai -->
+      <section class="content-section" id="mempelai">
+        <div class="mempelai-container">
+          <div class="pria">
+            <img src="c7.jpg" alt="Mempelai Pria" class="foto-mempelai" />
+            <div class="nama-mempelai">Muhammad Fauzan A.</div>
+            <div class="org-tua">Putra Dari <br />Bapak Aan Mursa & Ibu Arminah</div>
+          </div>
+          <div class="wanita">
+            <img src="c6.jpg" alt="Mempelai Wanita" class="foto-mempelai" />
+            <div class="nama-mempelai">Sekar Atun Maud</div>
+            <div class="org-tua">Putri Dari <br />Bapak Muliadi & Ibu Nurul</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Halaman Acara -->
+      <section class="content-section" id="akad">
+        <p>
+          Kami mengundang Bapak/Ibu/Saudara/i pada acara pernikahan<br />kami yang dilaksanakan pada :
+        </p>
+        <div class="detail-acara">
+          <h3 class="judul-akad">Akad</h3>
+          <p>07.30 – 10.00 WITA</p>
+          <p>Minggu, 5 Oktober 2025</p>
+
+          <h3 class="judul-resepsi">Resepsi</h3>
+          <p>10.00 – 15.00 WITA</p>
+          <p>Minggu, 5 Oktober 2025</p>
+
+          <h3 class="judul-alamat">Alamat</h3>
+          <p>
+            Jalan Belda JL. Samadi Ilham No.111,<br />
+            RT.017/RW.002, Belitung Utara
+          </p>
+        </div>
+
+        <!-- Countdown -->
+        <div class="countdown">
+          <div><span id="days">00</span><br />Hari</div>
+          <div><span id="hours">00</span><br />Jam</div>
+          <div><span id="minutes">00</span><br />Menit</div>
+          <div><span id="seconds">00</span><br />Detik</div>
+        </div>
+
+        <!-- Tambahkan ke Kalender -->
+        <a
+          href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Akad+%26+Resepsi+Fauzan+%26+Amah&dates=20251005T003000Z/20251005T070000Z&details=Resepsi+Fauzan+%26+Amah&location=Jalan+Belda+JL.+Samadi+Ilham+No.111,+Belitung+Utara"
+          target="_blank"
+          class="btn-buka"
+          >Tambahkan ke Kalender</a
+        >
+      </section>
+      <!-- Halaman Maps -->
+      <section class="content-section" id="maps">
+        <!-- iframe Google Maps -->
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d11430.913305891529!2d114.57954881970491!3d-3.3062065528430613!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2de423b8ad112ef1%3A0xbc93be7862a5d044!2sGedung%20Sultan%20Suriansyah!5e0!3m2!1sid!2sid!4v1758372777955!5m2!1sid!2sid"
+          width="100%"
+          height="250"
+          style="border: 0; border-radius: 10px; margin-bottom: 15px"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+        >
+        </iframe>
+
+        <!-- Alamat -->
+        <p style="font-weight: bold; margin: 5px 0">Kediaman Rumah Mempelai</p>
+        <p>Jalan Belda JL. Samadi Ilham No.111,<br />RT.017/RW.002, Belitung Utara</p>
+
+        <!-- Tombol Google Maps -->
+        <a href="https://www.google.com/maps/place/Gedung+Sultan+Suriansyah" target="_blank" class="btn-buka"> Lihat Google Maps </a>
+      </section>
+      <!-- Halaman Galeri -->
+      <section class="content-section" id="galeri">
+        <div class="galeri-grid">
+          <img src="c1.jpg" alt="Foto 1" />
+          <img src="c2.jpg" alt="Foto 2" />
+          <img src="c3.jpg" alt="Foto 3" />
+          <img src="c4.jpg" alt="Foto 4" />
+          <img src="c5.jpg" alt="Foto 5" />
+          <img src="c6.jpg" alt="Foto 6" />
+          <img src="c7.jpg" alt="Foto 7" />
+          <img src="c8.jpg" alt="Foto 8" />
+          <img src="c9.jpg" alt="Foto 9" />
+        </div>
+      </section>
+      <!-- Halaman RSVP -->
+      <section class="content-section" id="rsvp">
+        <h3>Ucapan & RSVP</h3>
+        <p style="margin: 15px 20px; font-size: 16px">Tekan tombol dibawah ini untuk mengirim ucapan dan konfirmasi kehadiran</p>
+
+        <!-- Tombol awal -->
+        <button id="btnShowForm" class="btn-buka">Konfirmasi & Kirim Ucapan</button>
+
+        <!-- Form RSVP (disembunyikan dulu) -->
+        <div id="formRsvp" style="display: none; margin-top: 20px; width: 90%; max-width: 350px; background: rgba(200, 200, 200, 0.4); padding: 20px; border-radius: 12px">
+          
+            <div style="margin-bottom: 10px; text-align: left">
+              <label for="nama">Nama</label><br />
+              <input type="text" name="entry.123456789" id="nama" required style="width: 95%; padding: 8px; border-radius: 6px; border: 1px solid #aaa" />
+            </div>
+            <div style="margin-bottom: 15px; text-align: left">
+              <label for="konfirmasi">Konfirmasi Kehadiran</label><br />
+              <input type="text" name="entry.987654321" id="konfirmasi" required style="width: 95%; padding: 8px; border-radius: 6px; border: 1px solid #aaa" />
+            </div>
+            <button type="submit" class="btn-buka">Kirim</button>
+          </form>
+        </div>
+      </section>
+   <!-- Halaman Gift -->
+      <section class="content-section" id="gift">
+        <h3>Tanda Kasih</h3>
+        <p>
+          Kehadiran anda merupakan hadiah terbaik yang bisa kami harapkan.
+          Namun jika anda bermaksud mengirimkan hadiah pernikahan lain,
+          silahkan ketuk tombol dibawah ini
+        </p>
+
+        <!-- Menu awal -->
+        <div id="giftMenu" class="gift-buttons">
+          <button onclick="showCashless()" class="btn-buka">🎁 Cashless</button>
+          <button onclick="showKado()" class="btn-buka">🎁 Kirim Kado</button>
+        </div>
+
+        <!-- Cashless Detail -->
+        <div id="cashlessDetail" style="display: none; flex-direction: column; align-items: center; gap: 20px;">
+
+          <div style="text-align: center;">
+            <img src="Logo BRI (Bank Rakyat Indonesia) - 237 Design.jpeg" alt="BRI" style="height:40px; margin-bottom:8px;"><br>
+            <p style="margin:5px 0; font-weight:bold;">863245558321</p>
+            <button class="btn-buka" onclick="copyText('863245558321')">Salin Rekening</button>
+            <p>A/n Ozanazima</p>
+          </div>
+
+          <div style="text-align: center;">
+            <img src="BCA.jpg" alt="BCA" style="height:40px; margin-bottom:8px;"><br>
+            <p style="margin:5px 0; font-weight:bold;">762349871291</p>
+            <button class="btn-buka" onclick="copyText('762349871291')">Salin Rekening</button>
+            <p>A/n Amah</p>
+          </div>
+
+          <button class="btn-buka" onclick="backGiftMenu()">⬅ Kembali</button>
+        </div>
+
+        <!-- Kirim Kado Detail -->
+        <div id="kadoDetail" style="display: none; text-align: center;">
+          <p style="margin-bottom: 10px;">Anda dapat mengirim kado ke alamat berikut:</p>
+          <p><strong>Jalan Belda JL. Samadi Ilham No.111,<br>
+            RT.017/RW.002, Belitung Utara</strong></p>
+
+          <!-- Tombol salin alamat -->
+          <button class="btn-buka" onclick="copyText('Jalan Belda JL. Samadi Ilham No.111, RT.017/RW.002, Belitung Utara')">Salin Alamat</button>
+          <br><br>
+          <button class="btn-buka" onclick="backGiftMenu()">⬅ Kembali</button>
+        </div>
+      </section>
+      <!-- Halaman Penutup / Thank You -->
+      <section class="content-section" id="thanks">
+        <div style="padding: 30px; text-align: center;">
+          <p style="margin-bottom: 20px; font-size: 16px; line-height: 1.6;">
+            Merupakan suatu kebahagiaan dan kehormatan bagi kami apabila
+            Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu kepada kedua mempelai.
+          </p>
+          <p style="margin-top: 30px; font-size: 15px;">Hormat Kami Yang Mengundang</p>
+          <h2 class="thank-name">Fauzan & Sekar</h2>
+        </div>
+      </section>
+      
+      <!-- Navbar -->
+      <div id="smMenu" class="satumomen_menu">
+        <ul class="satumomen_menu_list">
+          <li>
+            <a data-target="opening" class="satumomen_menu_item">
+              <img src="Home Page.png" alt="Opening" />
+              <span>Opening</span>
+            </a>
+          </li>
+          <li>
+            <a data-target="quotes" class="satumomen_menu_item">
+              <img src="Quote.png" alt="Quotes" />
+              <span>Quotes</span>
+            </a>
+          </li>
+          <li>
+            <a data-target="mempelai" class="satumomen_menu_item">
+              <img src="Love.png" alt="Mempelai" />
+              <span>Mempelai</span>
+            </a>
+          </li>
+          <li>
+            <a data-target="akad" class="satumomen_menu_item">
+              <img src="For You.png" alt="Acara" />
+              <span>Acara</span>
+            </a>
+          </li>
+          <li>
+            <a data-target="maps" class="satumomen_menu_item">
+              <img src="Map.png" alt="Maps" />
+              <span>Maps</span>
+            </a>
+          </li>
+          <li>
+            <a data-target="galeri" class="satumomen_menu_item">
+              <img src="Picture.png" alt="Galery" />
+              <span>Galery</span>
+            </a>
+          </li>
+          <li>
+            <a data-target="rsvp" class="satumomen_menu_item">
+              <img src="Chat Room.png" alt="RSVP" />
+              <span>RSVP</span>
+            </a>
+          </li>
+          <li>
+            <a data-target="gift" class="satumomen_menu_item">
+              <img src="Gift.png" alt="Gift" />
+              <span>Gift</span>
+            </a>
+          </li>
+          <li>
+            <a data-target="thanks" class="satumomen_menu_item">
+              <img src="Sparkling Diamond.png" alt="Thanks" />
+              <span>Thanks</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <script>
+      // ======== Fungsi Buka Undangan ========
+      function bukaUndangan() {
+        const pembuka = document.querySelector('.pembuka');
+        const navbar = document.getElementById('smMenu');
+        
+        pembuka.classList.add('fade-out');
+
+        setTimeout(() => {
+          pembuka.style.display = 'none';
+          navbar.style.display = 'block'; // tampilkan navbar
+          
+          // Tampilkan halaman opening
+          showSection('opening');
+        }, 800);
+      }
+
+      // ======== Countdown Acara ========
+      const targetDate = new Date('Oct 5, 2025 07:30:00 GMT+0800').getTime();
+
+      const countdownTimer = setInterval(() => {
+        const now = new Date().getTime();
+        const distance = targetDate - now;
+
+        if (distance <= 0) {
+          clearInterval(countdownTimer);
+          document.querySelector('.countdown').innerHTML = '<h3>Acara Sedang Berlangsung 🎉</h3>';
+          return;
+        }
+
+        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+        document.getElementById('days').innerText = days.toString().padStart(2, '0');
+        document.getElementById('hours').innerText = hours.toString().padStart(2, '0');
+        document.getElementById('minutes').innerText = minutes.toString().padStart(2, '0');
+        document.getElementById('seconds').innerText = seconds.toString().padStart(2, '0');
+      }, 1000);
+
+      // ======== RSVP Form Toggle ========
+      document.getElementById('btnShowForm').addEventListener('click', function () {
+        document.getElementById('btnShowForm').style.display = 'none';
+        document.getElementById('formRsvp').style.display = 'block';
+      });
+
+      // ======== Gift Menu ========
+      function showCashless() {
+        document.getElementById('giftMenu').style.display = 'none';
+        document.getElementById('cashlessDetail').style.display = 'flex';
+        document.getElementById('kadoDetail').style.display = 'none';
+      }
+
+      function showKado() {
+        document.getElementById('giftMenu').style.display = 'none';
+        document.getElementById('cashlessDetail').style.display = 'none';
+        document.getElementById('kadoDetail').style.display = 'block';
+      }
+
+      function backGiftMenu() {
+        document.getElementById('giftMenu').style.display = 'flex';
+        document.getElementById('cashlessDetail').style.display = 'none';
+        document.getElementById('kadoDetail').style.display = 'none';
+      }
+
+      // ======== Copy Text (No Rek / dll.) ========
+      function copyText(text) {
+        navigator.clipboard.writeText(text).then(function() {
+          alert('Nomor rekening ' + text + ' berhasil disalin!');
+        }, function(err) {
+          // Fallback untuk browser lama
+          const textArea = document.createElement("textarea");
+          textArea.value = text;
+          document.body.appendChild(textArea);
+          textArea.focus();
+          textArea.select();
+          try {
+            document.execCommand('copy');
+            alert('Nomor rekening ' + text + ' berhasil disalin!');
+          } catch (err) {
+            alert('Gagal menyalin. Silakan salin manual: ' + text);
+          }
+          document.body.removeChild(textArea);
+        });
+      }
+
+      // ======== Navigasi Navbar ========
+      const navLinks = document.querySelectorAll('.satumomen_menu_item');
+
+      // Fungsi untuk menampilkan section tertentu
+      function showSection(sectionId) {
+        // Sembunyikan semua section
+        const sections = document.querySelectorAll('.content-section');
+        sections.forEach(section => {
+          section.classList.remove('show');
+        });
+        
+        // Tampilkan section yang dipilih
+        document.getElementById(sectionId).classList.add('show');
+        
+        // Update status aktif di navbar
+        navLinks.forEach(link => {
+          link.classList.remove('active');
+          if (link.getAttribute('data-target') === sectionId) {
+            link.classList.add('active');
+            
+            // Auto scroll navbar biar item aktif selalu terlihat
+            link.scrollIntoView({ behavior: 'smooth', inline: 'center' });
+          }
+        });
+      }
+
+      // Tambahkan event listener untuk setiap link navbar
+      navLinks.forEach(link => {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          const target = link.getAttribute('data-target');
+          showSection(target);
+        });
+      });
+    </script>
+  </body>
+</html>
